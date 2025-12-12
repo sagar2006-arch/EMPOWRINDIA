@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - EmpowrIndia{% endblock %}
+
+{% block content %}
+<div class="main-container container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-sidebar">
+        <div class="profile-card">
+    <div class="profile-avatar">
+      <img src="{{ url_for('static', filename='uploads/profile_photos/' + profile_photo) }}" alt="Profile Photo">
+    </div>
+
+    <div class="profile-info">
+        <p class="name">{{ name }}</p>
+        <p class="email">{{ email }}</p>
+    </div>
+    <h4>What are you missing?</h4>
+    <ul class="missing-items">
+        <li><span class="dot red"></span> Daily job recommendations</li>
+        <li><span class="dot red"></span> Job application updates</li>
+        <li><span class="dot red"></span> Direct jobs from recruiters</li>
+    </ul>
+    <button class="complete-profile-btn" onclick="window.location.href='{{ url_for('update_profile') }}'">
+        Complete profile
+    </button>
+</div>
+
+
+        <nav class="secondary-nav">
+            <ul>
+                <li class="active"><a href="{{ url_for('homepage') }}"><i class="fas fa-home"></i> My home</a></li>
+                <li><a href="{{ url_for('jobs') }}"><i class="fas fa-briefcase"></i> Jobs</a></li>
+                <li><a href="{{ url_for('companies') }}"><i class="fas fa-building"></i> Companies</a></li>
+                <li><a href="{{ url_for('skill_test') }}"><i class="fas fa-medal"></i>Skill Test</a></li>
+            </ul>
+            <div class="Empowrindia-info">
+                <p>How EmpowrIndia works?</p>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section class="create-resume-section">
+            <div class="resume-left">
+                <div class="resume-template-img"></div>
+            </div>
+            <div class="resume-right">
+                <h2>Create your resume in 3 easy steps <span class="sparkle">✨</span></h2>
+                <ol>
+                    <li>Add missing details in your profile</li>
+                    <li>Choose a template for your resume</li>
+                    <li>Improve the content with AI</li>
+                </ol>
+                <a href="https://www.canva.com/create/resumes/" class="create-resume-btn">
+                  Create resume
+                </a>
+            </div>
+        </section>
+        
+        <section class="explore-salaries-section">
+            <div class="salary-left">
+                <h2>Explore salaries of 5 Lakh+ companies</h2>
+                <p>Compare salaries by designations and experience.</p>
+                <button class="explore-salaries-btn">Explore salaries</button>
+                <small>Powered by AmbitionBox</small>
+            </div>
+            <div class="salary-right">
+                <div class="salary-card-stack"></div>
+            </div>
+        </section>
+
+        <section class="recommended-jobs">
+            <div class="section-header">
+                <h3>Recommended Jobs (1)</h3>
+                <a href="{{ url_for('jobs') }}" class="view-all">View all</a>
+            </div>
+            <div class="job-card">
+                <div class="company-logo"></div>
+                <div class="job-details">
+                    <p class="job-title">Technical Consultant</p>
+                    <p class="company-name">WIPRO <span class="rating">3.9</span></p>
+                    <p class="location"><i class="fas fa-map-marker-alt"></i> Hyderabad</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="top-companies-section">
+            <div class="section-header">
+                <h3>Top companies</h3>
+                <a href="#" class="view-all">View all</a>
+            </div>
+            <div class="company-cards-container">
+                <div class="company-card">
+                    <div class="company-logo-small"></div>
+                    <p class="company-name-small">Amazon</p>
+                    <p class="company-rating"><i class="fas fa-star"></i> 4.2 <span class="reviews">86 reviews</span></p>
+                    <a href="#" class="view-jobs-btn">View jobs</a>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo-small tech"></div>
+                    <p class="company-name-small">Flipkart</p>
+                    <p class="company-rating"><i class="fas fa-star"></i> 3.4 <span class="reviews">2.5K+ reviews</span></p>
+                    <a href="#" class="view-jobs-btn">View jobs</a>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo-small aviva"></div>
+                    <p class="company-name-small">Google</p>
+                    <p class="company-rating"><i class="fas fa-star"></i> 3.5 <span class="reviews">858 reviews</span></p>
+                    <a href="#" class="view-jobs-btn">View jobs</a>
+                </div>
+                <button class="scroll-right-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+        <div class="sidebar-box attention-box">
+            <h4>Needs attention</h4>
+            <p>Where are you in your job search journey?</p>
+            <ul class="journey-options">
+                <li>Actively searching jobs</li>
+                <li>Preparing for interviews</li>
+                <li>Appearing for interviews</li>
+                <li>Received a job offer</li>
+                <li>Casually exploring jobs</li>
+                <li>Not looking for jobs</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-box fraud-warning">
+            <h4>Never pay anyone to get a job</h4>
+            <p>Fraudsters may ask you to invest money or gift to get a job. Never make such payments.</p>
+            <a href="#">Learn more</a>
+        </div>
+    </aside>
+
+</div>
+{% endblock %}

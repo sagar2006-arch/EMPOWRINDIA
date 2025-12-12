@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <!-- Left Side: New to EmpowrIndia -->
+        <div class="col-md-5">
+            <div class="card p-4 shadow border-0">
+                <h4 class="mb-3">New to EmpowrIndia?</h4>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check"></i>One click apply using profile</li>
+                    <li><i class="fas fa-check sm-2"></i> Get relevant job recommendations</li>
+                    <li><i class="fas fa-check sm-2"></i> Showcase profile to top companies and consultants</li>
+                    <li><i class="fas fa-check sm-2"></i> Know application status on applied jobs</li>
+                </ul>
+                <a href="/signup" class="btn btn-outline-primary w-100 register-btn">Register for Free</a>
+                <div class="text-center mt-3">
+                    <img src="{{ url_for('static', filename='images/register.png') }}" 
+                         alt="Illustration" class="img-fluid" style="max-height:180px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="col-md-5">
+            <div class="card p-4 shadow border-0">
+                <h4 class="mb-3">Login</h4>
+
+                {% if message %}
+                    <p class="text-{{status}}">{{ message }}</p>
+                {% endif %}
+
+                <form method="POST" action="/login" class="signup-form">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email ID / Username<span class="text-danger">*</span></label>
+                        <input type="text" name="email" id="email" 
+                               class="form-control" placeholder="Enter Email ID / Username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password<span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="password" name="password" id="password" 
+                                   class="form-control" placeholder="Enter Password" required>
+                            <span class="input-group-text" onclick="togglePassword()" style="cursor:pointer;">
+                                <i id="eyeIcon" class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        eyeIcon.classList.remove("fa-eye");
+        eyeIcon.classList.add("fa-eye-slash");
+    } else {
+        pwd.type = "password";
+        eyeIcon.classList.remove("fa-eye-slash");
+        eyeIcon.classList.add("fa-eye");
+    }
+}
+</script>
+{% endblock %}

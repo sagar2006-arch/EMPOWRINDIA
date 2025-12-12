@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Skill Assessment Test</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/skill_test.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Advanced Skill Assessment Test</h1>
+
+<form action="{{ url_for('skill_test_result') }}" method="POST" onsubmit="confirmSubmission(event)">
+
+<!-- SECTION 1: PROGRAMMING & CS -->
+<div class="section">
+<h2>1. Programming & Computer Science (15 Questions)</h2>
+
+<div class="question">
+<label>1. Rate your Python expertise</label>
+<input type="range" name="python_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>2. Rate your JavaScript expertise</label>
+<input type="range" name="javascript_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>3. Rate your C++ expertise</label>
+<input type="range" name="cpp_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>4. Which languages have you used?</label><br>
+<input type="checkbox" name="languages" value="Python"> Python <br>
+<input type="checkbox" name="languages" value="JavaScript"> JavaScript <br>
+<input type="checkbox" name="languages" value="Java"> Java <br>
+<input type="checkbox" name="languages" value="C++"> C++ <br>
+<input type="checkbox" name="languages" value="Go"> Go <br>
+<input type="checkbox" name="languages" value="Rust"> Rust <br>
+</div>
+
+<div class="question">
+<label>5. Explain OOP in 2–3 sentences.</label>
+<textarea name="oop_explanation"></textarea>
+</div>
+
+<div class="question">
+<label>6. Time complexity of Merge Sort?</label>
+<select name="merge_sort_tc">
+<option value="O(n)">O(n)</option>
+<option value="O(n log n)">O(n log n)</option>
+<option value="O(n^2)">O(n^2)</option>
+</select>
+</div>
+
+<div class="question">
+<label>7. What is multithreading?</label>
+<textarea name="multithreading"></textarea>
+</div>
+
+<div class="question">
+<label>8. Rate your API development knowledge</label>
+<input type="range" name="api_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>9. Have you used Git?</label>
+<select name="git_experience">
+<option value="Beginner">Beginner</option>
+<option value="Intermediate">Intermediate</option>
+<option value="Advanced">Advanced</option>
+</select>
+</div>
+
+<div class="question">
+<label>10. Rate your debugging skills</label>
+<input type="range" name="debugging_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>11. What design patterns have you used?</label>
+<textarea name="design_patterns"></textarea>
+</div>
+
+<div class="question">
+<label>12. Preferred development environment?</label>
+<input type="text" name="dev_environment">
+</div>
+
+<div class="question">
+<label>13. Do you understand recursion?</label>
+<select name="recursion_understanding">
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+<option value="Somewhat">Somewhat</option>
+</select>
+</div>
+
+<div class="question">
+<label>14. How do you optimize code?</label>
+<textarea name="code_optimization"></textarea>
+</div>
+
+<div class="question">
+<label>15. Rate your overall CS fundamentals</label>
+<input type="range" name="cs_fundamentals" min="0" max="100" value="50" required>
+</div>
+</div>
+
+<!-- SECTION 2: MACHINE LEARNING & DATA SCIENCE -->
+<div class="section">
+<h2>2. Machine Learning & Data Science (12 Questions)</h2>
+
+<div class="question">
+<label>16. Rate your ML familiarity</label>
+<input type="range" name="ml_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>17. Which ML libraries have you used?</label><br>
+<input type="checkbox" name="ml_libs" value="TensorFlow"> TensorFlow <br>
+<input type="checkbox" name="ml_libs" value="PyTorch"> PyTorch <br>
+<input type="checkbox" name="ml_libs" value="scikit-learn"> scikit-learn <br>
+<input type="checkbox" name="ml_libs" value="Keras"> Keras <br>
+<input type="checkbox" name="ml_libs" value="Pandas"> Pandas <br>
+</div>
+
+<div class="question">
+<label>18. Explain overfitting</label>
+<textarea name="overfitting"></textarea>
+</div>
+
+<div class="question">
+<label>19. What is regularization?</label>
+<textarea name="regularization"></textarea>
+</div>
+
+<div class="question">
+<label>20. Rate your statistics knowledge</label>
+<input type="range" name="statistics_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>21. Which ML models have you used?</label>
+<textarea name="ml_models_used"></textarea>
+</div>
+
+<div class="question">
+<label>22. Explain cross-validation</label>
+<textarea name="cross_validation"></textarea>
+</div>
+
+<div class="question">
+<label>23. Do you understand gradient descent?</label>
+<select name="gradient_descent">
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+<option value="Partially">Partially</option>
+</select>
+</div>
+
+<div class="question">
+<label>24. Rate your data cleaning skills</label>
+<input type="range" name="data_cleaning_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>25. Write SQL query to count total users</label>
+<textarea name="sql_count_users"></textarea>
+</div>
+
+<div class="question">
+<label>26. Explain feature engineering</label>
+<textarea name="feature_engineering"></textarea>
+</div>
+
+<div class="question">
+<label>27. Rate your visualization skills</label>
+<input type="range" name="viz_skill" min="0" max="100" value="50" required>
+</div>
+</div>
+
+<!-- SECTION 3: LOGICAL REASONING & APTITUDE -->
+<div class="section">
+<h2>3. Logical Reasoning & Aptitude (10 Questions)</h2>
+
+<div class="question"><label>28. Next number: 4, 9, 16, 25, ?</label>
+<input type="text" name="series_1"></div>
+
+<div class="question"><label>29. If 20% of X = 50, X = ?</label>
+<input type="text" name="apt_1"></div>
+
+<div class="question"><label>30. If train travels 90 km in 1.5 hours, speed?</label>
+<input type="text" name="apt_2"></div>
+
+<div class="question"><label>31. A is taller than B; B taller than C. Who is shortest?</label>
+<input type="text" name="apt_3"></div>
+
+<div class="question"><label>32. Solve: 15 + (6 × 2) - 4</label>
+<input type="text" name="apt_4"></div>
+
+<div class="question"><label>33. What comes next: MON, TUE, WED, ?</label>
+<input type="text" name="apt_5"></div>
+
+<div class="question"><label>34. 1/3 of 450?</label>
+<input type="text" name="apt_6"></div>
+
+<div class="question"><label>35. Opposite of "transparent"</label>
+<input type="text" name="apt_7"></div>
+
+<div class="question"><label>36. Define logical reasoning</label>
+<textarea name="apt_8"></textarea></div>
+
+<div class="question"><label>37. Rate your analytical skills</label>
+<input type="range" name="apt_9" min="0" max="100"></div>
+</div>
+
+<!-- SECTION 4: COMMUNICATION & BUSINESS SKILLS -->
+<div class="section">
+<h2>4. Communication & Business Skills (8 Questions)</h2>
+
+<div class="question"><label>38. Rate communication skills</label>
+<input type="range" name="communication" min="0" max="100"></div>
+
+<div class="question"><label>39. Write a professional email apology</label>
+<textarea name="email_apology"></textarea></div>
+
+<div class="question"><label>40. How do you handle client conflict?</label>
+<textarea name="client_conflict"></textarea></div>
+
+<div class="question"><label>41. Rate presentation skills</label>
+<input type="range" name="presentation_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question"><label>42. Describe teamwork experience</label>
+<textarea name="teamwork"></textarea></div>
+
+<div class="question"><label>43. How do you handle deadlines?</label>
+<textarea name="deadlines"></textarea></div>
+
+<div class="question"><label>44. Rate leadership ability</label>
+<input type="range" name="leadership" min="0" max="100" value="50" required>
+</div>
+
+<div class="question"><label>45. Write one weakness professionally</label>
+<textarea name="weakness"></textarea></div>
+</div>
+
+<!-- SECTION 5: SQL, DATABASES & DATA ENGINEERING -->
+<div class="section">
+<h2>5. SQL, Databases & Data Engineering (8 Questions)</h2>
+
+<div class="question">
+<label>46. Rate SQL expertise</label>
+<input type="range" name="sql_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>47. Write SQL to get latest 10 orders</label>
+<textarea name="sql_latest_orders"></textarea>
+</div>
+
+<div class="question">
+<label>48. Do you know normalization?</label>
+<select name="normalization">
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+<option value="Partially">Partially</option>
+</select>
+</div>
+
+<div class="question">
+<label>49. Rate database design skill</label>
+<input type="range" name="db_design" min="0" max="100"></div>
+
+<div class="question">
+<label>50. Difference between SQL & NoSQL?</label>
+<textarea name="sql_vs_nosql"></textarea>
+</div>
+
+<div class="question">
+<label>51. Have you used data pipelines?</label>
+<select name="pipelines">
+<option value="Yes">Yes</option>
+<option value="No">No</option>
+</select>
+</div>
+
+<div class="question">
+<label>52. Rate ETL knowledge</label>
+<input type="range" name="etl_skill" min="0" max="100" value="50" required>
+</div>
+
+<div class="question">
+<label>53. Experience with cloud databases?</label>
+<textarea name="cloud_db_experience"></textarea>
+</div>
+
+</div>
+
+<!-- Submit Button -->
+<button type="submit">Submit Assessment</button>
+
+</form>
+</div>
+
+<script>
+function confirmSubmission(event) {
+    event.preventDefault();
+    if (confirm("Are you sure you want to submit your Skill Assessment?")) {
+        event.target.submit();
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}EmpowrIndia | Job Search{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="text-center fw-bold mb-4 text-primary">Discover Your Next Opportunity</h2>
+
+  <!-- Search Bar -->
+  <form method="POST" action="{{ url_for('jobs') }}" class="d-flex mb-4 justify-content-center gap-2">
+    <input type="text" name="query" placeholder="Search jobs..." value="{{ query }}" class="form-control w-50 shadow-sm rounded">
+    <button type="submit" class="btn btn-primary px-4">Search</button>
+  </form>
+
+  <div class="row g-3">
+    {% if jobs %}
+      {% for job in jobs %}
+      <div class="col-md-4">
+        <div class="card job-card-hover h-100 d-flex flex-column border-0 rounded-3">
+
+          <!-- Logo and title -->
+          <div class="d-flex align-items-center gap-2 mb-2 p-3 bg-light-blue rounded-top">
+            {% if job.logo %}
+              <img src="{{ job.logo }}" alt="Company Logo" class="job-logo-small">
+            {% endif %}
+            <div>
+              <h6 class="fw-semibold mb-0 text-dark">{{ job.title }}</h6>
+              <small class="text-muted">{{ job.company }}</small>
+            </div>
+          </div>
+
+          <!-- Work Type & Location -->
+          <div class="mb-3 p-3">
+            {% if job.job_employment_type %}
+              <span class="badge bg-blue text-white">{{ job.job_employment_type }}</span>
+            {% endif %}
+            {% if job.job_remote_interview %}
+              <span class="badge bg-info text-white ms-1">
+                {% if job.job_remote_interview == "yes" %}Remote{% else %}Onsite{% endif %}
+              </span>
+            {% endif %}
+            {% if job.job_city and job.job_country %}
+              <small class="text-muted ms-2">{{ job.job_city }}, {{ job.job_country }}</small>
+            {% endif %}
+          </div>
+
+          <!-- Spacer to make cards equal height -->
+          <div class="flex-grow-1"></div>
+
+          <!-- Apply Button -->
+          {% if job.apply_link %}
+            <a href="{{ job.apply_link }}" target="_blank" class="btn btn-blue w-100 py-1 fw-bold mt-2">
+              <i class="fas fa-briefcase me-1"></i> Apply
+            </a>
+          {% endif %}
+
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-center">No jobs found for "{{ query }}". Try another search.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

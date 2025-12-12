@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}EmpowrIndia{% endblock %}</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+  {% block css %}{% endblock %}
+  <script src="https://kit.fontawesome.com/4fea183e06.js" crossorigin="anonymous"></script>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/fav_256.png') }}">
+</head>
+
+<body>
+<header class="border-bottom">
+  <div class="container d-flex justify-content-between align-items-center py-2">
+    
+    <!-- Logo -->
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" 
+           alt="EmpowrIndia Logo" 
+           class="logo-img">
+    </a>
+
+    <!-- Show company nav if on companies page -->
+    {% if request.endpoint == 'companies' %}
+      <nav class="d-flex align-items-center gap-4">
+        <a href="{{ url_for('homepage') }}" 
+           class="text-decoration-none fw-semibold text-dark">Home</a>
+        <a href="{{ url_for('companies') }}" 
+           class="text-decoration-none fw-semibold text-primary">Companies</a>
+            <form class="d-flex ms-auto position-relative" method="GET" action="{{ url_for('companies') }}">
+        <a href="{{ url_for('jobs') }}" 
+           class="text-decoration-none fw-semibold text-dark">Jobs</a>
+            
+            <ul id="search-results" class="list-group position-absolute w-100" style="z-index:1000; display:none;"></ul>
+        </form>
+      </nav>
+
+      {% elif request.endpoint == 'jobs' %}
+      <nav class="d-flex align-items-center gap-4">
+        <a href="{{ url_for('homepage') }}" 
+           class="text-decoration-none fw-semibold text-dark">Home</a>
+        <a href="{{ url_for('companies') }}" 
+           class="text-decoration-none fw-semibold text-dark">Companies</a>
+        <a href="{{ url_for('jobs') }}" 
+           class="text-decoration-none fw-semibold text-primary">Jobs</a>
+
+    {% else %}
+      <!-- Auth Links / Logout -->
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        {% if 'user_email' in session and request.endpoint == 'homepage' %}
+          <a href="{{ url_for('logout') }}" class="btn btn-danger" style="border-radius:16px;">Logout</a>
+        {% else %}
+          {% if request.endpoint == 'signup' %}
+            <span>Already Registered? 
+              <a href="{{ url_for('login') }}" class="highlight-link">Login here</a>
+            </span>
+          {% elif request.endpoint == 'login' %}
+            <span>Don’t have an account? 
+              <a href="{{ url_for('signup') }}" class="highlight-link">Register here</a>
+            </span>
+          {% elif request.endpoint == 'home' %}
+            <a href="{{ url_for('login') }}" 
+               class="btn btn-md me-2"
+               style="color:#0d6efd; border:1px solid #0d6efd; background:white; border-radius:16px;">
+               Login
+            </a>
+            <a href="{{ url_for('signup') }}" 
+               class="btn btn-danger btn-md" 
+               style="border-radius: 16px;">Register</a>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</header>
+
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // Featured company scroll arrows
+    document.querySelectorAll('.featured-wrapper').forEach(wrapper => {
+      const scrollContainer = wrapper.querySelector('.featured-scroll');
+      const leftBtn = wrapper.querySelector('.left-btn');
+      const rightBtn = wrapper.querySelector('.right-btn');
+
+      leftBtn.addEventListener('click', () => {
+        scrollContainer.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+
+      rightBtn.addEventListener('click', () => {
+        scrollContainer.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+  <script>
+const searchInput = document.getElementById('job-search');
+const resultsList = document.getElementById('search-results');
+
+let timeout = null;
+
+searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim();
+    clearTimeout(timeout);
+
+    if (!query) {
+        resultsList.style.display = 'none';
+        resultsList.innerHTML = '';
+        return;
+    }
+
+    // Delay to prevent too many API calls
+    timeout = setTimeout(async () => {
+        try {
+            const res = await fetch(`/api/search_companies?query=${query}`);
+            const data = await res.json();
+
+            if (data.length > 0) {
+                resultsList.innerHTML = data.map(item => 
+                    `<li class="list-group-item">
+                        <a href="${item.link}">${item.name}</a>
+                     </li>`).join('');
+                resultsList.style.display = 'block';
+            } else {
+                resultsList.innerHTML = '<li class="list-group-item text-muted">No results found</li>';
+                resultsList.style.display = 'block';
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }, 300);
+});
+
+// Hide dropdown when clicking outside
+document.addEventListener('click', (e) => {
+    if (!searchInput.contains(e.target) && !resultsList.contains(e.target)) {
+        resultsList.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>

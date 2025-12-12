@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}EmpowrIndia | Skill Test Result{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/skill_result.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="box">
+    <h1>Your Best-Fit Job Role Based on Skills</h1>
+
+    <div class="job">
+        {% if job %}
+            {{ job }}
+        {% else %}
+            No best fitting job available for you.
+        {% endif %}
+    </div>
+
+    {% if job %}
+    <form action="{{ url_for('jobs') }}" method="get">
+        <input type="hidden" name="query" value="{{ job }}">
+        <button type="submit">View Jobs</button>
+    </form><br>
+
+    <strong><h6>Your Skill Proficiency</h6></strong>
+    <div class="skills">
+        <div class="skill">
+            <div class="skill-name">Python</div>
+            <div class="skill-bar">
+                <div class="skill-bar-fill" style="--skill-width: 70%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-bar">
+                <div class="skill-bar-fill" style="--skill-width: 85%;"></div>
+            </div>
+        </div>
+        <div class="skill">
+            <div class="skill-name">SQL</div>
+            <div class="skill-bar">
+                <div class="skill-bar-fill" style="--skill-width: 60%;"></div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends "layout.html" %}
+
+{% block title %}Register on EmpowrIndia{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-5">
+
+    <!-- LEFT SECTION -->
+    <div class="col-lg-6 d-flex flex-column justify-content-start sticky-top" 
+         style="top: 15px; z-index: 1000; margin-top: 150px;">
+
+      <!-- Circular Image -->
+      <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='images/job.jpg') }}" 
+             alt="Job Search" 
+             class="rounded-circle shadow-sm border border-2 border-secondary"
+             style="width: 180px; height: 180px; object-fit: cover;">
+      </div>
+
+      <!-- Heading & List -->
+      <h4 class="mb-3 text-muted text-center">What you’ll get from our platform</h4>
+      <ul class="list-unstyled small text-secondary text-center">
+        <li class="mb-2"><i class="fas fa-user-shield me-2 text-success"></i> Secure & private profile</li>
+        <li class="mb-2"><i class="fas fa-briefcase me-2 text-primary"></i> Get matched with top companies</li>
+        <li class="mb-2"><i class="fas fa-bolt me-2 text-warning"></i> Instant job alerts tailored for you</li>
+        <li class="mb-2"><i class="fas fa-chart-line me-2 text-info"></i> Career insights & skill growth</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="col-lg-6">
+      <h3 class="mb-4">Create your profile</h3>
+      <form method="POST" class="signup-form" enctype="multipart/form-data">
+
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label class="form-label">Full Name<span class="text-danger">*</span></label>
+          <input type="text" name="name" class="form-control" placeholder="Your full name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email<span class="text-danger">*</span></label>
+          <input type="email" name="email" class="form-control" placeholder="Your email address" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label class="form-label">Password<span class="text-danger">*</span></label>
+          <input type="password" name="password" class="form-control" placeholder="Minimum 6 characters" required>
+        </div>
+
+        <!-- Mobile -->
+        <div class="mb-3">
+          <label class="form-label">Mobile Number<span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text">+91</span>
+            <input type="text" name="phone" class="form-control" placeholder="Your mobile number" required>
+          </div>
+        </div>
+
+        <!-- Work Status -->
+        <div class="mb-3">
+          <label class="form-label">Work Status<span class="text-danger">*</span></label>
+          <div class="d-flex gap-3">
+
+            <!-- Experienced Card -->
+            <div class="experience-card flex-fill" data-value="Professional">
+              <div class="card-content">
+                <div>
+                  <strong>I'm experienced</strong>
+                  <p class="mb-0 small">I have work experience (excluding internships)</p>
+                </div>
+                <i class="fas fa-briefcase fa-2x"></i>
+              </div>
+            </div>
+
+            <!-- Fresher Card -->
+            <div class="experience-card flex-fill" data-value="Fresher">
+              <div class="card-content">
+                <div>
+                  <strong>I'm a fresher</strong>
+                  <p class="mb-0 small">I am a student / Haven’t worked after graduation</p>
+                </div>
+                <i class="fas fa-user-graduate fa-2x"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Experience Input -->
+        <input type="hidden" name="experience" id="experienceInput" required>
+
+        <!-- Resume Upload -->
+        <div class="mb-3" id="resumeUpload" style="display: none;">
+          <label class="form-label">Upload Resume<span class="text-danger">*</span></label>
+          <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary register-btn mt-3">Register</button>
+
+        <!-- Terms -->
+        <h6 class="tnc mt-2">
+          By clicking register, you agree to our 
+          <a href="#">Terms & Conditions</a> and 
+          <a href="#">Privacy Policy</a> of EmpowrIndia.
+        </h6>
+        <h5 class="tnc mt-2"><p>© 2025 EmpowrIndia. All rights reserved.</p></h5>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- JS for card selection -->
+<script>
+  const cards = document.querySelectorAll(".experience-card");
+  const resumeField = document.getElementById("resumeUpload");
+  const resumeInput = resumeField.querySelector("input");
+
+  cards.forEach(card => {
+    card.addEventListener("click", function () {
+      cards.forEach(c => c.classList.remove("selected"));
+      this.classList.add("selected");
+
+      const value = this.dataset.value;
+      document.getElementById("experienceInput").value = value;
+
+      if (value === "Professional") {
+        resumeField.style.display = "block";
+        resumeInput.required = true;
+      } else {
+        resumeField.style.display = "none";
+        resumeInput.required = false;
+        resumeInput.value = "";
+      }
+    });
+  });
+</script>
+{% endblock %}

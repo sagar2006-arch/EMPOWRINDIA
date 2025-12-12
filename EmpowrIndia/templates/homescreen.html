@@ -1,0 +1,365 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - EmpowrIndia{% endblock %}
+
+{% block content %}
+
+<section class="hero-section position-relative text-center text-white">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="{{ url_for('static', filename='images/vid.mp4') }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="hero-overlay container position-relative py-5">
+    <h1 class="fw-bold display-5 mb-3">Empowering India, One Skill at a Time</h1>
+    <p class="lead mb-4">Discover your strengths, train smarter, and land your dream job.</p>
+
+    <form action="{{ url_for('home') }}" method="get" class="input-group shadow-lg rounded-pill mx-auto" style="max-width: 800px;">
+      <input type="text" name="query" class="form-control rounded-start-pill" placeholder="Enter skills / designations / companies">
+      <select name="experience" class="form-select">
+        <option>Select experience</option>
+        <option>0-1 years</option>
+        <option>2-5 years</option>
+        <option>5+ years</option>
+      </select>
+      <input type="text" name="location" class="form-control" placeholder="Enter location">
+      <button type="submit" class="btn btn-warning rounded-end-pill fw-bold">Search</button>
+    </form>
+
+<div class="mt-4 d-flex justify-content-center flex-wrap gap-3">
+  <a href="{{ url_for('login') }}" class="btn btn-gradient btn-lg shadow-lg rounded-pill d-flex align-items-center px-5 py-3">
+    <i class="fas fa-clipboard-check me-2"></i> Take Skill Test
+  </a>
+  <a href="{{ url_for('login') }}" class="btn btn-gradient-outline btn-lg shadow-lg rounded-pill d-flex align-items-center px-5 py-3">
+    <i class="fas fa-book-open me-2"></i> Explore Trainings
+  </a>
+</div>
+</section>
+
+
+<section class="bg-light py-5 text-center">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3 col-6 mb-3">
+        <h2 class="fw-bold text-primary stat" data-count="2500">0</h2>
+        <p>Active Users</p>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <h2 class="fw-bold text-success stat" data-count="1200">0</h2>
+        <p>Jobs Listed</p>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <h2 class="fw-bold text-warning stat" data-count="850">0</h2>
+        <p>Trainings Completed</p>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <h2 class="fw-bold text-danger stat" data-count="300">0</h2>
+        <p>Partner Companies</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slim Full-Width Banner -->
+<section class="mid-banner-slim">
+  <div class="mid-banner-content container">
+    <div class="mid-banner-icon">
+      <i class="fas fa-rocket"></i>
+    </div>
+    <div class="mid-banner-texts">
+      <h4 class="mid-banner-title">Boost Your Career Today!</h4>
+      <p class="mid-banner-subtitle">Take a free skill assessment and get personalized job suggestions instantly.</p>
+    </div>
+    <a href="{{ url_for('login') }}" class="mid-banner-btn">Take Skill Test →</a>
+  </div>
+</section>
+
+<!-- Featured Companies --> 
+<section class="container my-5"> 
+  <h2 class="mb-4 fw-bold text-center">Featured Companies Actively Hiring</h2> 
+  <div class="featured-wrapper position-relative">
+    <button class="scroll-btn left-btn">&#10094;</button> 
+    <div class="featured-scroll d-flex overflow-auto">
+      {% for company in featured_companies %}
+        <div class="featured-card flex-shrink-0 text-center mx-3">
+          <img src="{{ url_for('static', filename=company.image.replace('static/', '')) }}" alt="{{ company.name }}"> 
+          <h6 class="fw-bold mt-3 mb-1">{{ company.name }}</h6> 
+          <p class="text-muted small mb-2">{{ company.description }}</p>
+          <a href="{{ url_for('login') }}" 
+            class="btn btn-sm btn-primary" 
+            data-company="{{ company.name }}">
+            View Jobs
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    <button class="scroll-btn right-btn">&#10095;</button> 
+  </div> 
+</section>
+
+
+<!-- 💡 How It Works -->
+<section class="bg-light py-4 how-it-works-section">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">How EmpowrIndia Works</h2>
+    <div class="row">
+      <div class="col-md-4 mb-3">
+        <div class="p-3">
+          <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+          <h5 class="fw-bold">1. Take a Skill Test</h5>
+          <p class="text-muted">Evaluate your abilities and get your personal skill score instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="p-3">
+          <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+          <h5 class="fw-bold">2. Get Job Suggestions</h5>
+          <p class="text-muted">We match you with the best jobs based on your skills and location.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="p-3">
+          <i class="fas fa-graduation-cap fa-3x text-warning mb-3"></i>
+          <h5 class="fw-bold">3. Upskill & Get Hired</h5>
+          <p class="text-muted">Enroll in free training programs to strengthen your profile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="swiper testimonial-swiper">
+  <div class="swiper-wrapper">
+    {% for t in testimonials %}
+    <div class="swiper-slide">
+      <div class="card card-testimonial shadow-sm border-0 p-4 h-100 text-center">
+        {% if t.image %}
+        <img src="{{ url_for('static', filename=t.image) }}" 
+             class="rounded-circle mb-3" 
+             alt="{{ t.name }}" 
+             style="width:80px; height:80px; object-fit:cover;">
+        {% endif %}
+        <div class="quote-icon text-primary mb-2">❝</div>
+        <p class="testimonial-message">"{{ t.message }}"</p>
+        <h6 class="fw-bold mt-2">{{ t.name }}</h6>
+        <small class="text-muted">{{ t.designation }}</small>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+
+<!--Newsletter -->
+<section class="bg-dark text-white py-5">
+  <div class="container text-center">
+    <h3 class="fw-bold mb-3">Stay Updated with the Latest Jobs & Trainings</h3>
+    <form class="d-flex justify-content-center mt-3" 
+          style="max-width: 600px; margin: auto;">
+      <input type="email" class="form-control rounded-start-pill" 
+             placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-warning rounded-end-pill fw-bold">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container d-flex flex-wrap justify-content-between py-5">
+    <!-- Connect With Us -->
+    <div class="footer-left mb-4">
+      <h4>Connect With Us</h4>
+      <p>Follow EmpowrIndia on social media</p>
+      <div class="social-links mt-3">
+        <a href="https://facebook.com/empowrindia" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://instagram.com/empowrindia" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com/empowrindia" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://linkedin.com/company/empowrindia" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Footer Links -->
+    <div class="footer-right d-flex flex-wrap">
+      <div class="footer-column me-5 mb-3">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="#">About EmpowrIndia</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Employer Home</a></li>
+          <li><a href="#">Sitemap</a></li>
+          <li><a href="#">Credits</a></li>
+        </ul>
+      </div>
+      <div class="footer-column me-5 mb-3">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Summons / Notices</a></li>
+          <li><a href="#">Grievances</a></li>
+          <li><a href="#">Report Issue</a></li>
+          <li><a href="#">Fraud Alert</a></li>
+        </ul>
+      </div>
+      <div class="footer-column mb-3">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Trust & Safety</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom-bar text-center py-2">
+    <p class="mb-0 text-muted">&copy; 2025 EmpowrIndia - Empowering Careers, Driven by Innovation.</p>
+  </div>
+</footer>
+
+<!-- Jobs Modal -->
+<div class="modal fade" id="jobsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Jobs</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="jobs-container">
+        <!-- Jobs will be dynamically injected here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const jobButtons = document.querySelectorAll(".view-jobs-btn");
+  const jobsContainer = document.getElementById("jobs-container");
+
+  jobButtons.forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const company = btn.dataset.company;
+      jobsContainer.innerHTML = "<p>Loading jobs...</p>";
+
+      try {
+        const res = await fetch(`/company/${encodeURIComponent(company)}`);
+        const jobs = await res.json();
+
+        if(jobs.length === 0){
+          jobsContainer.innerHTML = "<p>No jobs found for this company.</p>";
+          return;
+        }
+
+        jobsContainer.innerHTML = "";
+        jobs.forEach(job => {
+          const jobCard = document.createElement("div");
+          jobCard.classList.add("job-card", "mb-3", "p-3", "border");
+          jobCard.innerHTML = `
+            <h5>${job.job_title || "No title"}</h5>
+            <p>${job.employer_name || company}</p>
+            <a href="${job.job_apply_link || '#'}" target="_blank" class="btn btn-sm btn-success">Apply Now</a>
+          `;
+          jobsContainer.appendChild(jobCard);
+        });
+
+        // Show the modal (Bootstrap 5)
+        const jobsModal = new bootstrap.Modal(document.getElementById("jobsModal"));
+        jobsModal.show();
+
+      } catch (err) {
+        console.error(err);
+        jobsContainer.innerHTML = "<p>Error fetching jobs. Please try again.</p>";
+      }
+    });
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const stats = document.querySelectorAll(".stat");
+  stats.forEach(stat => {
+    const end = parseInt(stat.getAttribute("data-count")); // read from data-count
+    let current = 0;
+    const increment = Math.ceil(end / 100); // smooth increment
+    const timer = setInterval(() => {
+      current += increment;
+      if(current >= end) current = end;
+      stat.textContent = current.toLocaleString() + "+"; // add "+"
+      if(current === end) clearInterval(timer);
+    }, 20);
+  });
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const scrollContainer = document.querySelector(".featured-scroll");
+    if (!scrollContainer) return;
+    const cards = scrollContainer.querySelectorAll(".featured-card");
+    let index = 0;
+    const totalCards = cards.length;
+    function updateCenterCard() {
+        cards.forEach((card) => card.classList.remove("center"));
+        cards[index].classList.add("center");
+    }
+    function autoScroll() {
+        index = (index + 1) % totalCards;
+        scrollContainer.scrollTo({
+            left: cards[index].offsetLeft - (scrollContainer.offsetWidth - cards[index].offsetWidth) / 2,
+            behavior: "smooth"
+        });
+        updateCenterCard();
+    }
+    updateCenterCard();
+    let interval = setInterval(autoScroll, 3000);
+    scrollContainer.addEventListener("mouseenter", () => clearInterval(interval));
+    scrollContainer.addEventListener("mouseleave", () => interval = setInterval(autoScroll, 3000));
+    scrollContainer.addEventListener("scroll", () => {
+        const center = scrollContainer.scrollLeft + scrollContainer.offsetWidth / 2;
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+        cards.forEach((card, i) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const distance = Math.abs(center - cardCenter);
+            if (distance < closestDistance) {
+                closestDistance = distance;
+                closestIndex = i;
+            }
+        });
+        index = closestIndex;
+        updateCenterCard();
+    });
+});
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const swiper = new Swiper(".testimonial-swiper", {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        992: { slidesPerView: 3 },
+      },
+    });
+  });
+</script>
+{% endblock %}

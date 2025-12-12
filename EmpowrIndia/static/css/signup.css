@@ -1,0 +1,116 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+h2, h3 {
+    color: #333;
+    font-weight: 600;
+}
+
+.benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.benefits-list li {
+    margin-bottom: 12px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    color: #555;
+}
+
+.benefits-list i {
+    color: #007bff;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-control {
+    font-size: 14px;
+    padding: 8px 10px;
+}
+
+.input-group-text {
+    font-size: 14px;
+}
+
+.experience-card {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.experience-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.experience-card.selected {
+    border-color: #007bff;
+    background-color: #f0f8ff;
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.experience-card strong {
+    font-size: 1rem;
+    color: #222;
+}
+
+.experience-card p {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.tick-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #007bff;
+    display: none;
+}
+
+.experience-card.selected .tick-icon {
+    display: block;
+}
+/* Smaller register button */
+.register-btn {
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    width: auto;  /* prevents it from stretching full width */
+    display: block;
+}
+
+/* Tiny faded T&C text */
+.tnc {
+    font-size: 0.75rem;
+    color: #777;    
+}
+
+/* Links without underline */
+.tnc a {
+    color: #4a8cf0;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+
+
+

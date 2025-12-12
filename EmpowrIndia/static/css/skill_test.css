@@ -1,0 +1,103 @@
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(120deg, #e0f7fa, #ffffff);
+    padding: 20px;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 30px 40px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    border-radius: 12px;
+}
+
+/* Headings */
+h1, h2 {
+    text-align: center;
+    color: #0074e8;
+}
+
+h2 {
+    margin-top: 40px;
+    border-bottom: 2px solid #0074e8;
+    padding-bottom: 8px;
+}
+
+/* Section Cards */
+.section {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f5f9ff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Questions */
+.question {
+    margin: 18px 0;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Inputs */
+input[type=text], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+input[type=text]:focus, textarea:focus, select:focus {
+    border-color: #0074e8;
+    box-shadow: 0 0 5px rgba(0, 116, 232, 0.3);
+}
+
+/* Range Slider */
+input[type=range] {
+    width: 90%;
+    margin-top: 5px;
+}
+
+/* Submit Button */
+button[type=submit] {
+    background: #0074e8;
+    color: white;
+    font-size: 18px;
+    padding: 14px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 25px;
+}
+
+button[type=submit]:hover {
+    background: #005bb5;
+}
+
+/* Textarea resizing */
+textarea {
+    resize: vertical;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    input[type=range] {
+        width: 100%;
+    }
+}

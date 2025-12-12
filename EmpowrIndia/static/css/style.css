@@ -1,0 +1,1450 @@
+header .container {
+  display: flex;
+  align-items: center;      
+  justify-content: flex-start; 
+  height: 70px;              
+  overflow: hidden;
+}
+
+.logo-img {
+  height: 260px;     
+  width: auto;       
+  object-fit: contain;
+  margin-right: 40px;
+}
+
+.auth-links {
+  font-size: 14px;
+  color: #333;
+}
+
+.auth-links .highlight-link {
+  color: #007bff;  
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.auth-links .highlight-link:hover {
+  text-decoration: underline;
+}
+
+.card {
+  border-radius: 8px !important; /* Reduced roundness */
+  transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Featured Companies Section */
+.featured-wrapper {
+  position: relative;
+}
+
+.featured-scroll {
+  scroll-behavior: smooth;
+  padding: 10px 0;
+}
+
+.featured-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 230px;
+  padding: 20px 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.featured-card img {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.view-btn {
+  background: #e9f0ff;
+  border: none;
+  color: #0d6efd;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 8px 20px;
+  transition: 0.2s ease;
+}
+
+.view-btn:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+/* Scroll Buttons */
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  font-size: 1.5rem;
+  color: #0d6efd;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.scroll-btn:hover {
+  background: #0d6efd;
+  color: white;
+}
+
+.left-btn {
+  left: -15px;
+}
+
+.right-btn {
+  right: -15px;
+}
+
+/* Hide horizontal scrollbar while keeping horizontal scroll functionality */
+.featured-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge */
+.featured-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-scroll::-webkit-scrollbar {
+  display: none;
+ } /* Chrome/Safari/Edge */
+
+ .featured-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.featured-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 30px 0;
+  scrollbar-width: none;
+}
+
+.featured-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-card {
+  scroll-snap-align: center;
+  flex: 0 0 220px; /* card width */
+  transition: transform 0.3s, opacity 0.3s;
+  opacity: 0.6;
+  transform: scale(0.9);
+}
+
+.featured-card.center {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+/* Hero Video Styles */
+.hero-section {
+  position: relative;
+  height: 500px; /* adjust height */
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keeps aspect ratio and fills the section */
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-section .btn-glow {
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+}
+
+.hero-section .btn-glow:hover {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.8),
+              0 0 30px rgba(255, 255, 255, 0.6),
+              0 0 45px rgb(0, 37, 217);
+  transform: translateY(-2px);
+}
+
+/* Slim Full-Width Banner */
+.mid-banner-slim {
+  width: 100%;
+  background: linear-gradient(90deg, #FF9800, #FFC107);
+  padding: 0.5rem 0;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+  position: relative; 
+  margin: 0;
+}
+
+.bg-light.py-5 {
+  padding: 1.5rem 0;
+}
+
+.mid-banner-slim .mid-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 95%;
+  max-width: 1200px;
+}
+
+.mid-banner-icon i {
+  font-size: 2rem;
+  color: white;
+  margin-right: 1rem;
+}
+
+.mid-banner-texts {
+  flex: 1;
+  color: white;
+}
+
+.mid-banner-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mid-banner-subtitle {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.mid-banner-btn {
+  background-color: #333;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.mid-banner-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.how-it-works-section {
+    margin-top: -2rem; /* pull section upward */
+    padding-top: 1rem !important;
+    padding-bottom: 1.5rem !important;
+}
+
+.how-it-works-section h2 {
+    font-size: 2rem;
+}
+
+.how-it-works-section i {
+    transition: transform 0.3s, color 0.3s;
+}
+
+.how-it-works-section i:hover {
+    transform: scale(1.2);
+    color: #ff7f50;
+}
+
+.testimonial-card {
+    background: #f8f9fa;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.swiper {
+    padding-bottom: 40px;
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+}
+
+/* Testimonial Card */
+.card-testimonial {
+    transition: all 0.3s ease;
+    background-color: #fff;
+    border-radius: 15px;
+}
+
+.card-testimonial:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Quote Icon */
+.quote-icon {
+    font-size: 2rem;
+}
+
+/* Testimonial Message */
+.testimonial-message {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* Testimonial Image */
+.card-testimonial img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px auto; /* centers horizontally and adds bottom spacing */
+    border: 3px solid #ffc107; /* optional: adds a subtle border around image */
+}
+
+/* Responsive tweak for small screens */
+@media (max-width: 767px) {
+    .card-testimonial {
+        margin-bottom: 20px;
+    }
+}
+
+/* Footer Base */
+.footer {
+    background-color: #1a1a1a;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.footer h4::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #ffc107;
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+.footer a {
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #ffc107;
+}
+
+/* Social Icons */
+.footer .social-links a {
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 1.3rem;
+    transition: 0.3s;
+}
+
+.footer .social-links a:hover {
+    color: #ffc107;
+    transform: scale(1.1);
+}
+
+/* Footer Columns */
+.footer-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.6rem;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom-bar {
+    background-color: #111;
+    color: #ccc;
+    font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer {
+        text-align: center;
+    }
+    .footer-right {
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-column {
+        margin-right: 0 !important;
+    }
+    .footer-left {
+        margin-bottom: 2rem;
+    }
+}
+
+/* Base Styles & Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f7; /* Light grey background for the page */
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 1. Header Styling (Existing code) */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1b1747; /* Orange color for Naukri logo */
+    margin-right: 20px;
+}
+
+.main-nav ul {
+    display: flex;
+}
+
+.main-nav li {
+    margin-right: 25px;
+}
+
+.main-nav a {
+    color: #333;
+    font-size: 16px;
+    padding: 5px 0;
+}
+
+.main-nav a:hover {
+    color: #007bff;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: 20px;
+    flex-grow: 1;
+    max-width: 400px;
+}
+
+.search-bar input {
+    border: none;
+    padding: 10px 15px;
+    flex-grow: 1;
+    outline: none;
+}
+
+.search-bar button {
+    background-color: #123e7f; /* Dark Blue search button */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.nav-links a {
+    color: #333;
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+.Empowrindia {
+    font-size: 14px;
+    color: #007bff;
+    border: 1px solid #007bff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+/* 2. Main Layout (Grid) (Existing code) */
+.main-container {
+    display: grid;
+    grid-template-columns: 250px 1fr 280px; 
+    gap: 20px;
+    padding: 20px 0;
+    align-items: start; 
+}
+
+/* 2a. Left Profile Sidebar (Existing code) */
+.left-sidebar {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    height: fit-content; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.profile-card {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    background-color: #ddd;
+    border: 3px solid #ff5757; 
+    border-radius: 50%;
+    margin: 0 auto 10px;
+}
+
+.profile-info .name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.profile-info small {
+    color: #ff5757;
+    font-weight: bold;
+}
+
+.profile-card h4 {
+    text-align: left;
+    margin: 20px 0 10px;
+    font-size: 15px;
+    color: #666;
+}
+
+.missing-items {
+    text-align: left;
+    margin: 10px 0 20px;
+}
+
+.missing-items li {
+    font-size: 13px;
+    padding: 5px 0;
+    color: #444;
+}
+
+.dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.dot.red {
+    background-color: #ff5757;
+}
+
+.complete-profile-btn {
+    background-color: #f77f00;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.complete-profile-btn:hover {
+    background-color: #e07000;
+}
+
+.secondary-nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    color: #333;
+    font-size: 15px;
+}
+
+.secondary-nav ul li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.secondary-nav ul li.active {
+    background-color: #e6f0ff;
+    border-left: 4px solid #007bff;
+    padding-left: 16px; 
+    margin-left: -20px; 
+    margin-right: -20px;
+}
+.secondary-nav ul li.active a {
+    color: #007bff;
+}
+
+.Empowrindia-info {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #007bff;
+}
+
+/* 2b. Central Content Area (Existing code + NEW sections) */
+
+.banner { /* Existing styling for the green banner */
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.green-banner {
+    background: linear-gradient(90deg, #11d9a0, #2ae08d);
+    color: white;
+}
+
+.green-banner h2 {
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.green-banner p {
+    font-size: 14px;
+}
+
+.view-details-btn {
+    background-color: white;
+    color: #11d9a0;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.banner-image {
+    width: 120px;
+    height: 100px;
+    background-color: rgba(255, 255, 255, 0.2); 
+    border-radius: 5px;
+    /* This section would contain complex SVG/image styling in a real application */
+}
+
+/* NEW: Create Resume Section */
+.create-resume-section {
+    display: flex;
+    align-items: center;
+    background-color: #f7f9fd; /* Light blueish background */
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.resume-left {
+    flex-shrink: 0;
+    margin-right: 30px;
+}
+
+.resume-template-img {
+    width: 180px; /* Adjust as needed */
+    height: 150px; /* Adjust as needed */
+    background-color: #e0e0e0; /* Placeholder for resume image */
+    border-radius: 8px;
+    /* In a real scenario, this would be a background image or an <img> tag */
+    background-image: url('https://via.placeholder.com/180x150/f0f0f0/333?text=Resume+Template'); /* Placeholder */
+    background-size: cover;
+    background-position: center;
+}
+
+.resume-right h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.resume-right .sparkle {
+    color: #f7d74b;
+    font-size: 22px;
+    vertical-align: middle;
+}
+
+.resume-right ol {
+    list-style: decimal;
+    list-style-position: inside;
+    margin-bottom: 20px;
+    padding-left: 0;
+}
+
+.resume-right ol li {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.create-resume-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-resume-btn:hover {
+    background-color: #0056b3;
+}
+
+/* NEW: Explore Salaries Section */
+.explore-salaries-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #e3f2fd, #bbdefb); /* Light blue gradient */
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    color: #333;
+}
+
+.salary-left h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.salary-left p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.explore-salaries-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-right: 15px;
+}
+
+.explore-salaries-btn:hover {
+    background-color: #0056b3;
+}
+
+.salary-left small {
+    font-size: 12px;
+    color: #666;
+}
+
+.salary-right {
+    flex-shrink: 0;
+}
+
+.salary-card-stack {
+    width: 250px; /* Adjust as needed */
+    height: 150px; /* Adjust as needed */
+    background-color: #cfe2f7; /* Placeholder for salary cards image */
+    border-radius: 8px;
+    /* In a real scenario, this would be a complex image or multiple cards */
+    background-image: url('https://via.placeholder.com/250x150/cfe2f7/333?text=Salary+Cards'); /* Placeholder */
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Recommended Jobs Section (Existing code) */
+.recommended-jobs {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px; /* Added margin for separation */
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.section-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.section-header .view-all {
+    font-size: 14px;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.job-card {
+    display: flex;
+    align-items: flex-start;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.company-logo {
+    width: 40px;
+    height: 40px;
+    background-color: #cc222e; /* Example HDFC color */
+    border-radius: 4px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.job-details .job-title {
+    font-weight: bold;
+    color: #000;
+    font-size: 16px;
+    margin-bottom: 3px;
+}
+
+.job-details .company-name {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.job-details .rating {
+    background-color: #4CAF50;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+.job-details .location {
+    font-size: 13px;
+    color: #666;
+}
+
+/* NEW: Top Companies Section */
+.top-companies-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.company-cards-container {
+    display: flex;
+    overflow-x: auto; /* Enable horizontal scrolling if cards exceed width */
+    -webkit-overflow-scrolling: touch; /* For smoother scrolling on iOS */
+    gap: 15px;
+    padding-bottom: 10px; /* Space for scrollbar */
+    position: relative; /* For scroll button positioning */
+}
+
+/* Hide scrollbar for aesthetics */
+.company-cards-container::-webkit-scrollbar {
+    display: none;
+}
+.company-cards-container {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+
+.company-card {
+    flex: 0 0 220px; /* Fixed width for each card, prevent shrinking */
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.company-card:hover {
+    transform: translateY(-5px);
+}
+
+.company-logo-small {
+    width: 60px;
+    height: 60px;
+    background-color: #f0f0f0; /* Placeholder */
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Specific logos for demonstration */
+.company-card:nth-child(1) .company-logo-small {
+    background-image: url('https://via.placeholder.com/60x60/f0f8ff/333?text=S'); /* Seclore */
+}
+.company-card:nth-child(2) .company-logo-small {
+    background-image: url('https://via.placeholder.com/60x60/e0ffff/333?text=K'); /* Kfin Tech */
+}
+.company-card:nth-child(3) .company-logo-small {
+    background-image: url('https://via.placeholder.com/60x60/f0f0f0/333?text=A'); /* Aviva India */
+}
+
+
+.company-name-small {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.company-rating {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.company-rating i.fas.fa-star {
+    color: #ffc107; /* Star color */
+    margin-right: 3px;
+}
+
+.company-rating .reviews {
+    margin-left: 5px;
+}
+
+.view-jobs-btn {
+    background-color: #e0f2f7; /* Light blue button */
+    color: #007bff;
+    border: 1px solid #007bff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.view-jobs-btn:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.scroll-right-btn {
+    position: absolute;
+    right: 0px; /* Adjust as needed */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+    font-size: 18px;
+    color: #555;
+    transition: background-color 0.2s;
+}
+
+.scroll-right-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.sidebar-box {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.attention-box h4 {
+    color: #ff9800; 
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 16px;
+}
+.attention-box p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.journey-options li {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 14px;
+    cursor: pointer;
+    color: #444;
+    transition: background-color 0.1s;
+}
+
+.journey-options li:hover {
+    background-color: #f9f9f9;
+}
+
+.fraud-warning {
+    border-top: 5px solid #ff4136; 
+    padding-top: 15px;
+}
+
+.fraud-warning h4 {
+    color: #ff4136;
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.fraud-warning p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- EmpowrIndia Companies Page Styles --- */
+.emp-company-section {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.emp-company-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.emp-company-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  height: 100%;
+}
+
+.emp-company-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* Circular logo box */
+.emp-company-logo-wrapper {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid #007bff;
+  background-color: #f8f9fa;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Actual company logo image */
+.emp-company-logo {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* View Jobs button */
+.emp-company-btn {
+  background-color: #007bff;
+  color: #fff;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.emp-company-btn:hover {
+  background-color: #0056b3;
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.job-card-hover {
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.job-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 18px rgba(148, 148, 214, 0.15); 
+}
+
+.job-logo-small {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #eee;
+    padding: 2px;
+}
+
+.bg-light-blue { 
+    background-color: #e7f1ff;
+ }
+
+.bg-blue {
+     background-color: #0d6efd; 
+}
+
+.btn-blue { 
+    background-color: #0d6efd;
+    color: white;
+    border: none; 
+}
+
+.btn-blue:hover {
+     background-color: #0b5ed7; 
+}
+
+
+.badge.bg-blue {
+     font-size: 0.75rem;
+     padding: 0.25em 0.5em; 
+
+    }
+.badge.bg-info { 
+    font-size: 0.75rem;
+    padding: 0.25em 0.5em;
+}
+
+.text-primary { 
+    color: #0d6efd !important; 
+}
+
+/* Modern Gradient Button */
+.btn-gradient {
+  background: linear-gradient(135deg, #4a90e2, #50e3c2); /* Blue-Green gradient */
+  color: #fff;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+.btn-gradient:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(74, 144, 226, 0.45);
+}
+
+/* Gradient Outline Button */
+.btn-gradient-outline {
+  background: transparent;
+  color: #4a90e2;
+  border: 2px solid #4a90e2;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+.btn-gradient-outline:hover {
+  background: linear-gradient(135deg, #4a90e2, #50e3c2);
+  color: #fff;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 12px 28px rgba(74, 144, 226, 0.45);
+}
+
+/* Optional: Glow effect */
+.btn-gradient:hover, .btn-gradient-outline:hover {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+/* Font import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.profile-avatar { 
+    width: 130px; 
+    height: 130px; 
+    object-fit: cover; 
+    border: 4px solid #fff; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+.profile-avatar:hover {
+    transform: scale(1.05);
+}
+
+/* Upload icon */
+.upload-icon { 
+    cursor: pointer; 
+    transition: transform 0.2s ease, background 0.3s ease; 
+}
+.upload-icon:hover { 
+    transform: scale(1.2); 
+    background: #0d6efd; /* hover gradient effect */
+}
+
+/* Input fields gradient */
+.profile-completion .form-control {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #f0f4ff, #e0e7ff);
+    transition: all 0.3s ease;
+}
+.profile-completion .form-control:focus {
+    box-shadow: 0 0 10px rgba(13,110,253,0.3);
+    background: linear-gradient(135deg, #e0e7ff, #cfe0ff);
+    outline: none;
+}
+
+/* Textareas */
+.profile-completion textarea.form-control {
+    resize: none;
+    min-height: 60px;
+}
+
+/* Labels */
+.profile-completion label.fw-bold {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Progress Bar Gradient */
+#profile-progress {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    transition: width 0.4s ease-in-out;
+}
+
+/* Card shadow & rounding */
+.profile-completion .card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* Submit Button */
+.profile-completion button.btn-success {
+    background: linear-gradient(135deg, #28a745, #198754);
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.profile-completion button.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive spacing */
+@media(max-width: 768px) {
+    .profile-completion .row.g-3 > div {
+        margin-bottom: 15px;
+    }
+}
+
+/* Camera Upload Button - fully round and hover effect */
+.upload-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 50%; /* fully round */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.upload-icon:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Update Profile Button - stylish gradient, rounded, hover effect */
+.btn-update {
+    background: linear-gradient(90deg, #4CAF50, #45A049);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 12px 40px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+.btn-update:hover {
+    background: linear-gradient(90deg, #45A049, #3E8E41);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Update Profile Button - blue gradient, rounded, hover effect */
+.btn-update {
+    background: linear-gradient(90deg, #1E90FF, #4CA6FF) !important; /* blue gradient */
+    border: none !important;
+    color: white !important;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 12px 40px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+.btn-update:hover {
+    background: linear-gradient(90deg, #4CA6FF, #1E90FF) !important; /* reverse gradient on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Small text for profile info */
+.profile-info p {
+    font-size: 0.85rem; /* smaller text */
+    margin: 2px 0;
+}
+
+/* Top companies scroll container */
+.company-cards-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.company-cards-container::-webkit-scrollbar {
+    display: none;
+}
+.company-cards-container {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Arrow button */
+.scroll-right-btn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Company card styling */
+.company-card {
+    flex: 0 0 auto;
+    width: 180px; /* fixed width */
+    text-align: center;
+}
+.company-logo-small img {
+    width: 100%;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+
+
+
+
+
+
+

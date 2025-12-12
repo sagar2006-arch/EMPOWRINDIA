@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+{% block title %}Update Profile - EmpowrIndia{% endblock %}
+
+{% block content %}
+<div class="container profile-completion mt-5 mb-5">
+    <div class="card shadow-lg rounded-4 p-4">
+        <h2 class="text-center fw-bold mb-4">Complete Your Profile</h2>
+
+        <!-- Progress Bar -->
+        <div class="progress mb-4" style="height: 12px;">
+            <div id="profile-progress" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+        </div>
+        <p class="text-end text-muted mb-4"><span id="progress-text">0%</span> completed</p>
+
+        <form id="profileForm" action="{{ url_for('update_profile') }}" method="POST" enctype="multipart/form-data">
+            <div class="row g-3">
+
+                <!-- Profile Photo -->
+                <div class="col-md-12 text-center mb-3">
+                    <div class="position-relative d-inline-block">
+                        <img src="{{ url_for('static', filename='uploads/profile_photos/' + profile_photo) }}" 
+                             alt="Profile Photo" class="profile-avatar rounded-circle shadow-sm mb-2">
+                        <label for="photo" class="upload-icon position-absolute bottom-0 end-0 bg-primary text-white rounded-circle p-2 shadow" style="cursor:pointer;">
+                            <i class="fas fa-camera"></i>
+                            <input type="file" name="photo" id="photo" accept="image/*" class="d-none">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Basic Info -->
+                <div class="col-md-6">
+                    <input type="text" name="name" value="{{ name }}" class="form-control form-control-lg" placeholder="Full Name">
+                </div>
+                <div class="col-md-6">
+                    <input type="email" name="email" value="{{ email }}" class="form-control form-control-lg" placeholder="Email" readonly>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="phone" value="{{ phone }}" class="form-control form-control-lg" placeholder="Phone">
+                </div>
+                <div class="col-md-6">
+                    <input type="text" name="experience" value="{{ experience }}" class="form-control form-control-lg" placeholder="Experience">
+                </div>
+
+                <!-- Education -->
+                <div class="col-md-12">
+                    <label class="fw-bold">Education</label>
+                    <input type="text" name="schooling" class="form-control mb-2" placeholder="Schooling">
+                    <input type="text" name="higher_secondary" class="form-control mb-2" placeholder="Higher Secondary">
+                    <input type="text" name="undergraduate" class="form-control mb-2" placeholder="Undergraduate">
+                    <input type="text" name="postgraduate" class="form-control mb-2" placeholder="Postgraduate">
+                </div>
+
+                <!-- Skills & Hobbies -->
+                <div class="col-md-6">
+                    <label class="fw-bold">Skills</label>
+                    <input type="text" name="skills" class="form-control mb-2" placeholder="Separate with commas">
+                </div>
+                <div class="col-md-6">
+                    <label class="fw-bold">Hobbies</label>
+                    <input type="text" name="hobbies" class="form-control mb-2" placeholder="Separate with commas">
+                </div>
+
+                <!-- Internships & Projects -->
+                <div class="col-md-6">
+                    <label class="fw-bold">Internships</label>
+                    <textarea name="internships" class="form-control" rows="3" placeholder="Add all internships, one per line"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="fw-bold">Projects</label>
+                    <textarea name="projects" class="form-control" rows="3" placeholder="Add all projects, one per line"></textarea>
+                </div>
+
+                <!-- Achievements & Extra-curricular -->
+                <div class="col-md-6">
+                    <label class="fw-bold">Academic Achievements</label>
+                    <textarea name="achievements" class="form-control" rows="3" placeholder="Add all achievements"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="fw-bold">Extra-curricular Activities</label>
+                    <textarea name="extracurriculars" class="form-control" rows="3" placeholder="Add all activities"></textarea>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+               <button type="submit" class="btn btn-update"><i class="fas fa-save me-2"></i> Update Profile</button>
+           </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.profile-avatar { width: 130px; height: 130px; object-fit: cover; border: 4px solid #fff; }
+.upload-icon { cursor: pointer; transition: transform 0.2s ease; }
+.upload-icon:hover { transform: scale(1.2); }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('profileForm');
+    const progressBar = document.getElementById('profile-progress');
+    const progressText = document.getElementById('progress-text');
+
+    const fields = Array.from(form.querySelectorAll('input, textarea'));
+
+    function updateProgress() {
+        const total = fields.length;
+        let filled = 0;
+        fields.forEach(f => {
+            if(f.type === 'file') {
+                if(f.files.length > 0) filled++;
+            } else if(f.value.trim() !== '') {
+                filled++;
+            }
+        });
+        const percent = Math.round((filled / total) * 100);
+        progressBar.style.width = percent + '%';
+        progressText.textContent = percent + '%';
+    }
+
+    fields.forEach(f => {
+        f.addEventListener('input', updateProgress);
+        f.addEventListener('change', updateProgress); // for file inputs
+    });
+
+    updateProgress(); // initial calculation
+});
+</script>
+{% endblock %}
